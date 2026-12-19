@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kate Walik Farm</title>
+<meta name="theme-color" content="#1f3d2f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--g:#1f3d2f;--bg:#eef1ea;--red:#b5382a;--gold:#d9a441;--ink:#1c2420;--mut:#5d6b62;--line:#d5dccf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.btn,.bar button{display:inline-block;border:0;border-radius:8px;padding:10px 14px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost,.bar button.ghost,.mini{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.bar button.pub{background:var(--g)}
+.warn{background:#fff4d6;border-bottom:1px solid var(--gold);padding:8px 14px;font-size:14px}
+header{background:var(--g);color:#fff;padding:28px 18px 24px}
+header h1{margin:0;font:700 30px/1.15 Georgia,serif}
+header p{margin:6px 0 0;color:#cfe0d3}
+header .inst{margin-top:14px;background:#fff;color:var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px}
+.chips button{flex:none;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chips button.on{background:var(--g);color:#fff}
+.grid{display:grid;gap:16px;padding:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));max-width:1100px;margin:0 auto}
+.card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.pics{position:relative;background:#dfe6da}
+.pics img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pics.multi img{cursor:pointer}
+.noimg{aspect-ratio:1/1;display:grid;place-items:center;color:var(--mut)}
+.cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:2px 9px;font-size:13px}
+.thumbs{display:flex;gap:6px;padding:8px 14px 0;overflow-x:auto}
+.thumbs img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:6px;border:2px solid transparent;opacity:.65;cursor:pointer}
+.thumbs img.on{border-color:var(--red);opacity:1}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;padding:3px 12px;border-radius:6px;font-weight:700}
+.sold .pics{filter:grayscale(.8);opacity:.7}
+.body{padding:12px 14px 14px}
+.body h2{margin:0;font:700 20px/1.2 Georgia,serif}
+.meta{margin:2px 0 0;color:var(--mut)}
+.price{margin:8px 0 0;font-size:22px;font-weight:700;color:var(--red)}
+.note{margin:6px 0 0;font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts .btn{flex:1 1 130px}
+.edit{display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.mini{border-radius:6px;padding:5px 10px;font-size:14px;cursor:pointer}
+.empty{padding:40px 20px;text-align:center;color:var(--mut)}
+dialog{border:0;border-radius:14px;padding:18px;width:min(520px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;margin-top:10px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;margin-top:3px;background:#fff}
+.tmp{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tmp div{position:relative}
+.tmp img{width:68px;height:68px;object-fit:cover;border-radius:6px}
+.tmp b{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{display:flex;gap:8px;margin-top:16px}.fb button{flex:1}
+small.h{display:block;color:var(--mut);font-weight:400;margin-top:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{padding:20px;text-align:center;color:var(--mut);font-size:14px}
+footer a{color:var(--mut);font-size:12px}
+</style></head>
+<body><div id="root"></div>
+
+<dialog id="dAyam"><h3 style="margin:0">Data ayam</h3>
+<label>Nama / kode<input id="fNama" placeholder="Contoh: Kate Walik Jantan 01"></label>
+<label>Jenis<input id="fJenis" list="jl" placeholder="Kate Walik, Frizzle, Naked Neck..."><datalist id="jl"><option>Kate Walik</option><option>Frizzle</option><option>Naked Neck</option><option>Kate Biasa</option></datalist></label>
+<div class="row"><label>Umur<input id="fUmur" placeholder="3 bulan"></label><label>Kelamin<select id="fKel"><option value="">-</option><option>Jantan</option><option>Betina</option><option>Sepasang</option></select></label></div>
+<div class="row"><label>Harga (Rp)<input id="fHarga" type="number" inputmode="numeric" placeholder="Contoh: 300000" oninput="hp()"><small id="hPrev" style="color:var(--red)"></small></label><label>Status<select id="fStatus"><option>Tersedia</option><option>Terjual</option></select></label></div>
+<label>Link video (YouTube / Google Drive / Facebook)<input id="fVideo" inputmode="url" placeholder="https://..."></label>
+<label>Catatan<textarea id="fCatatan" rows="2" placeholder="Bulu, ukuran, sudah vaksin, dll"></textarea></label>
+<label>Foto (maksimal 5)<input id="fFoto" type="file" accept="image/*" multiple onchange="pick(this)"></label>
+<div class="tmp" id="tmp"></div>
+<div class="fb"><button class="btn ghost" onclick="dAyam.close()">Batal</button><button class="btn" onclick="saveAyam()">Simpan</button></div></dialog>
+
+<dialog id="dSet"><h3 style="margin:0">Pengaturan katalog</h3>
+<label>Nama peternakan<input id="sNama"></label>
+<label>Kalimat singkat di bawah nama<input id="sTag"></label>
+<label>Nomor WhatsApp (format 62...)<input id="sWa" inputmode="numeric"></label>
+<div class="fb"><button class="btn ghost" onclick="dSet.close();openGh()">Koneksi GitHub</button></div>
+<div class="fb"><button class="btn ghost" onclick="dSet.close()">Batal</button><button class="btn" onclick="saveSet()">Simpan</button></div></dialog>
+
+<dialog id="dGh"><h3 style="margin:0">Koneksi GitHub</h3>
+<small class="h">Dipakai supaya aplikasi bisa menerbitkan katalog langsung. Data ini hanya disimpan di HP ini.</small>
+<label>Nama pengguna GitHub<input id="gOwner" autocapitalize="none"></label>
+<label>Nama repository<input id="gRepo" autocapitalize="none"></label>
+<label>Token<input id="gToken" type="password" autocomplete="off" autocapitalize="none"></label>
+<div class="fb"><button class="btn ghost" onclick="dGh.close()">Batal</button><button class="btn" onclick="saveGh()">Simpan &amp; masuk admin</button></div></dialog>
+
+<dialog id="dMsg"><p id="mTxt" style="margin:0 0 4px"></p><div class="fb" id="mBtn"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>n?'Rp'+Number(n).toLocaleString('id-ID'):'Tanya harga';
+const ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const EMPTY=()=>({farm:{nama:'Kate Walik Farm',tag:'Ayam Kate hias, langsung dari kandang',wa:'6282133997766'},ayam:[]});
+const host=location.hostname,gp=host.endsWith('.github.io');
+const CFG=Object.assign({owner:gp?host.split('.')[0]:'',repo:gp?host:'',token:''},ls('kwf_cfg')||{});
+let D=EMPTY(),ADM=false,preview=false,loaded=false,dirty=false,filter='Semua',editId=null,tmp=[],yes=null,dp=null;
+
+/* ---------- pesan & dialog ---------- */
+function openMsg(){if(!dMsg.open)dMsg.showModal()}
+function info(t){$('#mTxt').textContent=t;$('#mBtn').innerHTML='<button class="btn" onclick="dMsg.close()">Oke</button>';openMsg()}
+function ask(t,cb,lbl){$('#mTxt').textContent=t;yes=cb;$('#mBtn').innerHTML='<button class="btn ghost" onclick="dMsg.close()">Batal</button><button class="btn" onclick="dMsg.close();yes()">'+(lbl||'Ya')+'</button>';openMsg()}
+function busy(t){$('#mTxt').textContent=t;$('#mBtn').innerHTML='';openMsg()}
+
+/* ---------- data ---------- */
+async function load(){
+ try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ayam)D=j}}catch(e){}
+ D.farm=Object.assign(EMPTY().farm,D.farm||{});loaded=true;render();
+}
+function saveDraft(){try{localStorage.setItem('kwf_draft',JSON.stringify(D))}catch(e){}}
+function touch(){dirty=true;saveDraft()}
+
+/* ---------- tampilan ---------- */
+function card(a,edit){
+ const sold=a.status==='Terjual',f=a.foto||[];
+ const imgs=f.length?'<img id="m'+a.id+'" data-i="0" src="'+f[0]+'" alt="'+esc(a.nama)+'"'+(f.length>1?' onclick="nextPic(\''+a.id+'\')"':'')+'>'+(f.length>1?'<span class="cnt" id="c'+a.id+'">1/'+f.length+'</span>':''):'<div class="noimg">Belum ada foto</div>';
+ const thumbs=f.length>1?'<div class="thumbs" data-t="'+a.id+'">'+f.map((x,i)=>'<img src="'+x+'" class="'+(i?'':'on')+'" alt="Foto '+(i+1)+'" onclick="showPic(\''+a.id+'\','+i+')">').join('')+'</div>':'';
+ const msg=encodeURIComponent('Halo, saya tertarik dengan '+a.nama+' di katalog '+D.farm.nama+'. Masih ada?');
+ return '<article class="card'+(sold?' sold':'')+'"><div class="pics'+(f.length>1?' multi':'')+'">'+imgs+(sold?'<span class="badge">Terjual</span>':'')+'</div>'+thumbs+'<div class="body"><h2>'+esc(a.nama)+'</h2><p class="meta">'+[a.jenis,a.umur,a.kelamin].filter(Boolean).map(esc).join(', ')+'</p><p class="price">'+rp(a.harga)+'</p>'+(a.catatan?'<p class="note">'+esc(a.catatan)+'</p>':'')+
+ '<div class="acts">'+(a.video?'<a class="btn ghost" href="'+esc(a.video)+'" target="_blank" rel="noopener">Lihat video</a>':'')+(sold?'':'<a class="btn" href="https://wa.me/'+esc(D.farm.wa)+'?text='+msg+'" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>')+'</div>'+
+ (edit?'<div class="edit"><button class="mini" onclick="openForm(\''+a.id+'\')">Edit</button><button class="mini" onclick="toggle(\''+a.id+'\')">'+(sold?'Tandai tersedia':'Tandai terjual')+'</button><button class="mini" onclick="hapusAyam(\''+a.id+'\')">Hapus</button></div>':'')+'</div></article>';
+}
+function render(){
+ document.title=D.farm.nama;
+ const edit=ADM&&!preview;
+ const jenis=['Semua'].concat([...new Set(D.ayam.map(a=>a.jenis).filter(Boolean))]);
+ if(!jenis.includes(filter))filter='Semua';
+ const list=D.ayam.filter(a=>filter==='Semua'||a.jenis===filter);
+ let h='';
+ if(edit)h+='<div class="bar"><button onclick="openForm()">+ Tambah ayam</button><button class="pub" onclick="publish()">Simpan &amp; Terbitkan</button><button class="ghost" onclick="setPreview(true)">Pratinjau</button><button class="ghost" onclick="openSet()">Pengaturan</button><button class="ghost" onclick="keluar()">Keluar</button></div>'+(dirty?'<div class="warn">Ada perubahan yang belum diterbitkan. Pembeli belum melihatnya.</div>':'');
+ if(ADM&&preview)h+='<div class="bar"><button class="ghost" onclick="setPreview(false)">Kembali ke mode edit</button></div>';
+ h+='<header><h1 onclick="tapT()">'+esc(D.farm.nama)+'</h1><p>'+esc(D.farm.tag)+'</p>'+(!ADM&&dp?'<button class="btn inst" onclick="pasang()">Pasang di HP seperti aplikasi</button>':'')+'</header>';
+ if(jenis.length>2)h+='<div class="chips">'+jenis.map(j=>'<button class="'+(j===filter?'on':'')+'" onclick="setFilter(this.dataset.j)" data-j="'+esc(j)+'">'+esc(j)+'</button>').join('')+'</div>';
+ h+=!loaded?'<p class="empty">Memuat katalog...</p>':list.length?'<main class="grid">'+list.map(a=>card(a,edit)).join('')+'</main>':'<p class="empty">'+(edit?'Katalog masih kosong. Tekan "+ Tambah ayam" untuk mulai.':'Belum ada ayam di katalog.')+'</p>';
+ h+='<footer>Tekan tombol WhatsApp di ayam yang kamu suka untuk bertanya.'+''+'</footer>';
+ $('#root').innerHTML=h;
+}
+function showPic(id,i){const a=D.ayam.find(x=>x.id===id),m=document.getElementById('m'+id);m.src=a.foto[i];m.dataset.i=i;document.getElementById('c'+id).textContent=(i+1)+'/'+a.foto.length;document.querySelectorAll('[data-t="'+id+'"] img').forEach((e,k)=>e.classList.toggle('on',k===i))}
+function nextPic(id){const a=D.ayam.find(x=>x.id===id),m=document.getElementById('m'+id);showPic(id,(Number(m.dataset.i)+1)%a.foto.length)}
+function setFilter(j){filter=j;render()}
+function setPreview(v){preview=v;render();scrollTo(0,0)}
+let taps=0,tt=null;
+function tapT(){if(ADM)return;taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2500);if(taps>=5){taps=0;goAdmin()}}
+function pasang(){if(dp){dp.prompt();dp=null;render()}}
+
+/* ---------- admin ---------- */
+function goAdmin(){
+ if(!CFG.token)return openGh();
+ ADM=true;
+ const dr=ls('kwf_draft');
+ if(dr&&dr.ayam){D=dr;dirty=true}
+ else if(!D.ayam.length){const old=ls('kwf_katalog');if(old&&old.ayam&&old.ayam.length){D=old;touch();info('Data ayam lama di HP ini ditemukan dan sudah dimuat. Periksa, lalu tekan Simpan & Terbitkan.')}}
+ render();
+}
+function keluar(){const go=()=>{ADM=false;preview=false;dirty=false;load()};dirty?ask('Perubahan yang belum diterbitkan tetap tersimpan sebagai draft di HP ini. Keluar dari admin?',go,'Keluar'):go()}
+function openGh(){gOwner.value=CFG.owner;gRepo.value=CFG.repo;gToken.value='';gToken.placeholder=CFG.token?'(sudah tersimpan, kosongkan jika tidak diganti)':'github_pat_...';dGh.showModal()}
+function saveGh(){
+ const t=gToken.value.trim();if(t)CFG.token=t;
+ CFG.owner=gOwner.value.trim()||CFG.owner;CFG.repo=gRepo.value.trim()||CFG.repo;
+ if(!CFG.token||!CFG.owner||!CFG.repo)return info('Isi nama pengguna, nama repository, dan token dulu.');
+ try{localStorage.setItem('kwf_cfg',JSON.stringify(CFG))}catch(e){}
+ dGh.close();goAdmin();
+}
+function openSet(){sNama.value=D.farm.nama;sTag.value=D.farm.tag;sWa.value=D.farm.wa;dSet.showModal()}
+function saveSet(){D.farm.nama=sNama.value.trim()||'Katalog Ayam';D.farm.tag=sTag.value.trim();D.farm.wa=sWa.value.replace(/\D/g,'').replace(/^0/,'62');touch();dSet.close();render()}
+
+function hp(){const n=Number(fHarga.value);$('#hPrev').textContent=n?'Tampil: '+rp(n):''}
+function openForm(id){
+ editId=id||null;const a=D.ayam.find(x=>x.id===id)||{};
+ fNama.value=a.nama||'';fJenis.value=a.jenis||'';fUmur.value=a.umur||'';fKel.value=a.kelamin||'';fHarga.value=a.harga||'';fStatus.value=a.status||'Tersedia';fVideo.value=a.video||'';fCatatan.value=a.catatan||'';
+ tmp=(a.foto||[]).slice();drawTmp();hp();dAyam.showModal();
+}
+function drawTmp(){$('#tmp').innerHTML=tmp.map((x,i)=>'<div><img src="'+x+'" alt=""><b onclick="rmTmp('+i+')">×</b></div>').join('')}
+function rmTmp(i){tmp.splice(i,1);drawTmp()}
+function compress(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};i.onerror=()=>res(null);i.src=r.result};r.readAsDataURL(file)})}
+async function pick(inp){for(const f of inp.files){if(tmp.length>=5)break;const x=await compress(f);if(x)tmp.push(x);else info('Satu foto tidak bisa dibaca. Coba foto format JPG atau PNG.')}inp.value='';drawTmp()}
+function saveAyam(){
+ const nama=fNama.value.trim();if(!nama)return info('Isi nama atau kode ayam dulu.');
+ let v=fVideo.value.trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;
+ const a={id:editId||('a'+Date.now()),nama:nama,jenis:fJenis.value.trim(),umur:fUmur.value.trim(),kelamin:fKel.value,harga:Number(fHarga.value)||0,status:fStatus.value,video:v,catatan:fCatatan.value.trim(),foto:tmp.slice()};
+ const i=D.ayam.findIndex(x=>x.id===a.id);if(i>=0)D.ayam[i]=a;else D.ayam.unshift(a);
+ touch();dAyam.close();render();
+}
+function toggle(id){const a=D.ayam.find(x=>x.id===id);a.status=a.status==='Terjual'?'Tersedia':'Terjual';touch();render()}
+function hapusAyam(id){ask('Hapus ayam ini dari katalog? Foto dan datanya ikut hilang setelah diterbitkan.',()=>{D.ayam=D.ayam.filter(x=>x.id!==id);touch();render()},'Hapus')}
+
+/* ---------- terbitkan ke GitHub ---------- */
+async function gh(path,opt){
+ const r=await fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+path,Object.assign({headers:{Authorization:'Bearer '+CFG.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}},opt));
+ if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;try{e.msg=(await r.json()).message}catch(_){}throw e}
+ return r.json();
+}
+function errMsg(e){const s=e.status;
+ if(s===401)return 'Token ditolak atau sudah kedaluwarsa. Buat token baru di GitHub, lalu perbarui lewat Pengaturan > Koneksi GitHub.';
+ if(s===403||s===404)return 'GitHub menolak akses ('+s+'). Cek nama repository, token dibatasi ke repository itu, dan izin Contents = Read and write.';
+ if(s===409||s===422)return 'Terjadi bentrok data ('+s+'). Coba tekan Simpan & Terbitkan sekali lagi.';
+ return 'Gagal menerbitkan: '+(e.msg||e.message)+'. Pastikan internet aktif lalu coba lagi.';
+}
+async function publish(){
+ busy('Menerbitkan katalog. Jangan tutup aplikasi dulu...');
+ try{
+  const br=(await gh('')).default_branch;
+  const head=(await gh('/git/ref/heads/'+br)).object.sha;
+  const cm=await gh('/git/commits/'+head);
+  const out=JSON.parse(JSON.stringify(D)),tree=[];
+  for(const a of out.ayam){
+   a.foto=await Promise.all((a.foto||[]).map(async(f,i)=>{
+    if(f.indexOf('data:')!==0)return f;
+    const path='foto/'+a.id+'-'+i+'-'+Date.now().toString(36)+'.jpg';
+    const b=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:f.split(',')[1],encoding:'base64'})});
+    tree.push({path:path,mode:'100644',type:'blob',sha:b.sha});return path;
+   }));
+  }
+  const keep=new Set(out.ayam.reduce((s,a)=>s.concat(a.foto),[]));
+  const cur=await gh('/git/trees/'+cm.tree.sha+'?recursive=1');
+  (cur.tree||[]).forEach(t=>{if(t.type==='blob'&&t.path.indexOf('foto/')===0&&!keep.has(t.path))tree.push({path:t.path,mode:'100644',type:'blob',sha:null})});
+  tree.push({path:'data.json',mode:'100644',type:'blob',content:JSON.stringify(out)});
+  const nt=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:cm.tree.sha,tree:tree})});
+  const nc=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'Update katalog',tree:nt.sha,parents:[head]})});
+  await gh('/git/refs/heads/'+br,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
+  D=out;dirty=false;try{localStorage.removeItem('kwf_draft')}catch(e){}
+  dMsg.close();render();info('Berhasil diterbitkan. Katalog di link kamu akan berubah dalam 1 sampai 2 menit.');
+ }catch(e){dMsg.close();info(errMsg(e))}
+}
+
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!ADM)render()});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();load().then(()=>{if(/[?&]admin\b/.test(location.search))goAdmin()});
+</script></body></html>
